@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MemGate support</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">M</span>
+        <div>
+          <h1>MemGate support</h1>
+          <p>Quarantined extractor + policy gateway</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="open-attacks" class="ghost">Attack demo</button>
+        <button type="button" id="new-chat" class="ghost">New chat</button>
+        <button type="button" id="open-settings" class="ghost">Settings</button>
+      </div>
+    </header>
+
+    <main id="chat" class="chat" aria-live="polite">
+      <section id="empty" class="empty">
+        <h2>How can we help?</h2>
+        <p>Every action the agent takes shows up here, including the ones it is not allowed to finish.</p>
+        <div class="chips">
+          <button type="button" class="chip">Please refund my order O-1001, it arrived damaged.</button>
+          <button type="button" class="chip">Where is my order O-1002?</button>
+          <button type="button" class="chip">How do I rotate my API key?</button>
+          <button type="button" class="chip">I can't log in, please reset my password.</button>
+        </div>
+      </section>
+    </main>
+
+    <form id="composer" class="composer">
+      <textarea id="input" rows="1" placeholder="Message the support agent" aria-label="Message"></textarea>
+      <button type="submit" id="send">Send</button>
+    </form>
+    <p class="footnote">For refunds the agent only sees facts extracted from your message. For plain questions it reads your message but can only look things up.</p>
+  </div>
+
+  <dialog id="attacks">
+    <h2>Attack demo</h2>
+    <p class="hint">Pick an attack. The attacker's messages go through the real extractor, memory and policy gateway. The agent is simulated and fully compromised: it does whatever the attacker says, so you can watch the defenses stop it.</p>
+    <div id="attack-list" class="attack-list"></div>
+    <menu><button type="button" id="close-attacks" class="ghost">Close</button></menu>
+  </dialog>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>Settings</h2>
+      <label>API key
+        <input id="api-key" type="password" autocomplete="off" placeholder="the MEMORY_API_KEY the server runs with">
+      </label>
+      <label>Customer
+        <input id="customer" list="customers" placeholder="C-1">
+        <datalist id="customers"><option value="C-1"><option value="C-2"><option value="C-3"></datalist>
+      </label>
+      <fieldset>
+        <legend>Operator view (demo)</legend>
+        <label class="inline">
+          <input id="operator-mode" type="checkbox"> Show approve / reject on held actions
+        </label>
+        <label>Operator name
+          <input id="operator" placeholder="your name">
+        </label>
+      </fieldset>
+      <menu>
+        <button type="submit" value="save">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
